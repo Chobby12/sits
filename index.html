@@ -9,7 +9,14 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="SITS — Technology, built and taught">
 <meta property="og:description" content="Software, networks and security for businesses, training for every age, and bookable workspace at the SITS Hub in Lokogoma, Abuja.">
-<meta name="twitter:card" content="summary">
+<meta property="og:url" content="https://chobby12.github.io/sits/">
+<meta property="og:image" content="https://chobby12.github.io/sits/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="SITS — Technology, built and taught in Abuja, beside the tiled SITS globe">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://chobby12.github.io/sits/img/og.jpg">
+<link rel="canonical" href="https://chobby12.github.io/sits/">
 <link rel="icon" type="image/png" href="img/logo-light.png">
 <link rel="apple-touch-icon" href="img/logo-light.png">
 <meta name="theme-color" content="#F5F4F0" media="(prefers-color-scheme: light)">
@@ -55,7 +62,7 @@ h2{font-size:clamp(36px,5.2vw,68px);line-height:1}
 h2+.lede{margin-top:20px}
 .note{font-size:13px;color:var(--mut);margin:16px 0 0}
 .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:500 15px/1 Geist,sans-serif;text-decoration:none;white-space:nowrap;border:1px solid transparent;cursor:pointer;transition:transform .25s,background-color .3s,color .3s}
-.b1{background:var(--ink);color:var(--bg)}.b2{border-color:var(--line);background:var(--card)}
+.b1{background:var(--ink);color:var(--bg)}.b3{background:var(--blue);color:#fff}.b2{border-color:var(--line);background:var(--card)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
 .skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;transition:top .2s}
 .skip:focus{top:12px}
@@ -305,7 +312,7 @@ details p a{color:var(--ink)}
 
 <header class="nav" id="nav"><div class="wrap in">
 <a class="lg" href="#top" aria-label="SITS — Seagold Info.Tech Services, home"><img class="lgL" src="img/logo-light.png" alt="SITS" width="153" height="138"><img class="lgD" src="img/logo-dark.png" alt="SITS" width="153" height="138"></a>
-<nav id="menu" aria-label="Main"><a href="#services">Services</a><a href="#process">Process</a><a href="#training">Training</a><a href="#workspace">Workspace</a><a href="#team">Team</a><a href="#careers">Careers</a></nav>
+<nav id="menu" aria-label="Main"><a href="#workspace">Workspace</a><a href="#services">Services</a><a href="#process">Process</a><a href="#training">Training</a><a href="#team">Team</a><a href="#careers">Careers</a></nav>
 <button class="mb" id="mb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path class="l1" d="M4 8h16"/><path class="l2" d="M4 16h16"/></svg></button>
 <button class="tg" id="tg" type="button" aria-label="Switch light or dark theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
 <a class="btn b1" href="#contact">Start a project</a>
@@ -318,7 +325,7 @@ details p a{color:var(--ink)}
 <a class="pill r" href="#training"><span class="dot"></span><span><b>Kids Coding Bootcamp</b> enrolling now →</span></a>
 <h1 class="split">Technology, built <em>and taught</em> in Abuja.</h1>
 <p class="lede r" style="--d:3">SITS designs, builds and secures the software and networks businesses run on — then trains the next generation of builders, from their first line of code.</p>
-<div class="cta r" style="--d:4"><a class="btn b1" href="#contact">Start a project →</a><a class="btn b2" href="#training">Explore training</a></div>
+<div class="cta r" style="--d:4"><a class="btn b1" href="#contact">Start a project →</a><a class="btn b3" href="#workspace">Book a workspace</a><a class="btn b2" href="#training">Explore training</a></div>
 </div>
 <div class="globe" id="globe" aria-label="Interactive globe of SITS-coloured tiles. Drag to spin." role="img"><canvas id="gc"></canvas><span class="hint" aria-hidden="true">Drag to spin<span class="hv"> · hover to lift</span></span></div>
 </div>
@@ -336,51 +343,11 @@ details p a{color:var(--ink)}
 </div>
 </section>
 
-<section class="band alt" id="services">
-<div class="wrap">
-<h2 class="split">Everything your business <em>runs on.</em></h2>
-<p class="lede r">Fourteen services in four disciplines — from your first website to the network underneath it, and the people who keep it all running.</p>
-<div class="bento">
-<article class="c s4 r"><div class="vis" aria-hidden="true"><div class="code" id="code"></div></div><div class="tx"><h3><i style="background:var(--blue)"></i>Build</h3><p>Custom software engineered around how your business actually works — then launched on schedule.</p><div class="tags"><span>Websites</span><span>Web &amp; mobile apps</span><span>eCommerce</span><span>eBrochures</span></div></div></article>
-<article class="c s2 r" style="--d:1"><div class="vis" aria-hidden="true"><div class="stat"><div>Office network<em>Operational</em></div><div>Business email<em>Operational</em></div><div>Firewall<em>Protected</em></div><div>Backups<em>Nightly</em></div></div></div><div class="tx"><h3><i style="background:var(--ink)"></i>Connect</h3><p>Networks, hosting and email that stay up, and security that holds.</p><div class="tags"><span>Networks</span><span>Hosting &amp; email</span><span>Cybersecurity</span><span>QR &amp; barcodes</span></div></div></article>
-<article class="c s3 r"><div class="vis" aria-hidden="true"><span class="lbl">Search visibility</span><div class="bars" id="bars"></div></div><div class="tx"><h3><i style="background:var(--orange)"></i>Grow</h3><p>Get found, get chosen, and know which part of your marketing is actually working.</p><div class="tags"><span>SEO</span><span>Digital marketing</span><span>IT consulting</span></div></div></article>
-<article class="c s3 r" style="--d:1"><div class="vis" aria-hidden="true"><div class="prog"><div><b>Web development<small>Week 6 of 8</small></b><u><s style="--w:75%;background:var(--blue)"></s></u></div><div><b>Cybersecurity<small>Week 4 of 8</small></b><u><s style="--w:50%;background:var(--red)"></s></u></div><div><b>Digital marketing<small>Week 2 of 8</small></b><u><s style="--w:25%;background:var(--orange)"></s></u></div></div></div><div class="tx"><h3><i style="background:var(--red)"></i>Teach</h3><p>Technology in classrooms, and practical skills that stay with people.</p><div class="tags"><span>ICT in education</span><span>Digital skills</span><span>Mentorship</span></div></div></article>
-</div>
-<p class="note">Interface panels are illustrations, not live client data.</p>
-</div>
-</section>
-
-<section class="band" id="process">
-<div class="wrap proc">
-<div class="stick"><h2 class="split">How a project <em>runs.</em></h2><p class="lede r">One team from the first conversation to the years of support after launch — so nothing gets lost between handovers.</p><div class="meter" id="meter" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
-<div id="steps">
-<div class="step"><small>Week 1</small><h3>Listen</h3><p>We sit with you and the people who'll use the system, map how work really flows, and agree on what success looks like before anything is drawn.</p></div>
-<div class="step"><small>Weeks 2–3</small><h3>Design</h3><p>Clickable designs and a clear technical plan — screens, infrastructure, security and cost — signed off by you before a line is built.</p></div>
-<div class="step"><small>Build phase</small><h3>Build</h3><p>Short cycles you can see: working software every week or two, tested on real devices and real networks in Abuja conditions.</p></div>
-<div class="step"><small>After launch</small><h3>Support &amp; train</h3><p>We train your team to run it, monitor what we've set up, and stay on call. Your staff can join our courses to go deeper.</p></div>
-</div>
-</div>
-<div class="wrap"><p class="note" style="margin-top:24px">Timelines shown are typical and vary by project.</p></div>
-</section>
-
-<section class="reel" id="training">
-<div class="pin">
-<div class="wrap head"><h2 class="split">Learning happens <em>in the room.</em></h2><p class="lede r">Small groups, real projects, and an instructor who builds for a living — at the SITS Hub in Lokogoma and online.</p></div>
-<div class="track" id="track">
-<article class="pc"><img src="img/student.jpg" alt="A student smiling at her laptop during a SITS class" loading="lazy" width="900" height="599" style="object-position:40% 30%"><div class="tx"><small><i style="background:var(--orange)"></i>For children · holiday cohorts</small><h3>Kids Coding Bootcamp</h3><p>Children learn by making — games, animations and stories — starting with blocks and moving on to real code.</p><a href="#contact">Enrol your child →</a></div></article>
-<article class="pc"><img src="img/hero-classroom.jpg" alt="A full SITS classroom of learners on laptops" loading="lazy" width="1100" height="732" style="object-position:50% 60%"><div class="tx"><small><i style="background:var(--red)"></i>Three days · hybrid</small><h3>AI Masterclass</h3><p>An intensive on putting AI to work: practical tools, real workflows, and what to automate first — in Abuja or online.</p><a href="#contact">Register interest →</a></div></article>
-<article class="pc"><img src="img/students.jpg" alt="Two students working on laptops" loading="lazy" width="1000" height="665" style="object-position:30% 40%"><div class="tx"><small><i style="background:var(--blue)"></i>Career tracks</small><h3>Software, PM, marketing &amp; security</h3><p>Structured tracks in software development, project management, digital marketing and cybersecurity, built around projects.</p><a href="#contact">Ask about tracks →</a></div></article>
-<article class="pc"><img src="img/mentor.jpg" alt="A mentor guiding a learner on a tablet" loading="lazy" width="1100" height="732" style="object-position:50% 35%"><div class="tx"><small><i style="background:var(--bg)"></i>One to one</small><h3>Mentorship</h3><p>Personal guidance in entrepreneurship, digital marketing and software development, at your pace.</p><a href="#contact">Apply →</a></div></article>
-</div>
-<div class="wrap"><p class="note">Next cohort dates are announced on this page and by newsletter.</p></div>
-</div>
-</section>
-
 <section class="band alt" id="workspace">
 <div class="wrap bk">
 <div>
 <h2 class="split">Workspace at <em>the SITS Hub.</em></h2>
-<p class="lede r">Need a desk, an office or a room for the day? Book space in our Lokogoma building — the same hub where our engineers work and our classes run.</p>
+<p class="lede r">Our fully functional workspace in Lokogoma is ready when you are — book a desk, a private office or a room for the day, in the same hub where our engineers work and our classes run.</p>
 <ul class="r" style="--d:1">
 <li><i style="background:var(--blue)"></i><span><b>Desks &amp; private offices</b> for a day, a week or longer.</span></li>
 <li><i style="background:var(--orange)"></i><span><b>Meeting &amp; training rooms</b> for interviews, workshops and team days.</span></li>
@@ -414,6 +381,46 @@ details p a{color:var(--ink)}
 <button class="btn b1" type="submit">Request booking →</button>
 <p class="bfm" id="bfm" aria-live="polite">Sending opens your email app with the request filled in for info@sits.com.ng.</p>
 </form>
+</div>
+</section>
+
+<section class="band" id="services">
+<div class="wrap">
+<h2 class="split">Everything your business <em>runs on.</em></h2>
+<p class="lede r">Fourteen services in four disciplines — from your first website to the network underneath it, and the people who keep it all running.</p>
+<div class="bento">
+<article class="c s4 r"><div class="vis" aria-hidden="true"><div class="code" id="code"></div></div><div class="tx"><h3><i style="background:var(--blue)"></i>Build</h3><p>Custom software engineered around how your business actually works — then launched on schedule.</p><div class="tags"><span>Websites</span><span>Web &amp; mobile apps</span><span>eCommerce</span><span>eBrochures</span></div></div></article>
+<article class="c s2 r" style="--d:1"><div class="vis" aria-hidden="true"><div class="stat"><div>Office network<em>Operational</em></div><div>Business email<em>Operational</em></div><div>Firewall<em>Protected</em></div><div>Backups<em>Nightly</em></div></div></div><div class="tx"><h3><i style="background:var(--ink)"></i>Connect</h3><p>Networks, hosting and email that stay up, and security that holds.</p><div class="tags"><span>Networks</span><span>Hosting &amp; email</span><span>Cybersecurity</span><span>QR &amp; barcodes</span></div></div></article>
+<article class="c s3 r"><div class="vis" aria-hidden="true"><span class="lbl">Search visibility</span><div class="bars" id="bars"></div></div><div class="tx"><h3><i style="background:var(--orange)"></i>Grow</h3><p>Get found, get chosen, and know which part of your marketing is actually working.</p><div class="tags"><span>SEO</span><span>Digital marketing</span><span>IT consulting</span></div></div></article>
+<article class="c s3 r" style="--d:1"><div class="vis" aria-hidden="true"><div class="prog"><div><b>Web development<small>Week 6 of 8</small></b><u><s style="--w:75%;background:var(--blue)"></s></u></div><div><b>Cybersecurity<small>Week 4 of 8</small></b><u><s style="--w:50%;background:var(--red)"></s></u></div><div><b>Digital marketing<small>Week 2 of 8</small></b><u><s style="--w:25%;background:var(--orange)"></s></u></div></div></div><div class="tx"><h3><i style="background:var(--red)"></i>Teach</h3><p>Technology in classrooms, and practical skills that stay with people.</p><div class="tags"><span>ICT in education</span><span>Digital skills</span><span>Mentorship</span></div></div></article>
+</div>
+<p class="note">Interface panels are illustrations, not live client data.</p>
+</div>
+</section>
+
+<section class="band alt" id="process">
+<div class="wrap proc">
+<div class="stick"><h2 class="split">How a project <em>runs.</em></h2><p class="lede r">One team from the first conversation to the years of support after launch — so nothing gets lost between handovers.</p><div class="meter" id="meter" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
+<div id="steps">
+<div class="step"><small>Week 1</small><h3>Listen</h3><p>We sit with you and the people who'll use the system, map how work really flows, and agree on what success looks like before anything is drawn.</p></div>
+<div class="step"><small>Weeks 2–3</small><h3>Design</h3><p>Clickable designs and a clear technical plan — screens, infrastructure, security and cost — signed off by you before a line is built.</p></div>
+<div class="step"><small>Build phase</small><h3>Build</h3><p>Short cycles you can see: working software every week or two, tested on real devices and real networks in Abuja conditions.</p></div>
+<div class="step"><small>After launch</small><h3>Support &amp; train</h3><p>We train your team to run it, monitor what we've set up, and stay on call. Your staff can join our courses to go deeper.</p></div>
+</div>
+</div>
+<div class="wrap"><p class="note" style="margin-top:24px">Timelines shown are typical and vary by project.</p></div>
+</section>
+
+<section class="reel" id="training">
+<div class="pin">
+<div class="wrap head"><h2 class="split">Learning happens <em>in the room.</em></h2><p class="lede r">Small groups, real projects, and an instructor who builds for a living — at the SITS Hub in Lokogoma and online.</p></div>
+<div class="track" id="track">
+<article class="pc"><img src="img/student.jpg" alt="A student smiling at her laptop during a SITS class" loading="lazy" width="900" height="599" style="object-position:40% 30%"><div class="tx"><small><i style="background:var(--orange)"></i>For children · holiday cohorts</small><h3>Kids Coding Bootcamp</h3><p>Children learn by making — games, animations and stories — starting with blocks and moving on to real code.</p><a href="#contact">Enrol your child →</a></div></article>
+<article class="pc"><img src="img/hero-classroom.jpg" alt="A full SITS classroom of learners on laptops" loading="lazy" width="1100" height="732" style="object-position:50% 60%"><div class="tx"><small><i style="background:var(--red)"></i>Three days · hybrid</small><h3>AI Masterclass</h3><p>An intensive on putting AI to work: practical tools, real workflows, and what to automate first — in Abuja or online.</p><a href="#contact">Register interest →</a></div></article>
+<article class="pc"><img src="img/students.jpg" alt="Two students working on laptops" loading="lazy" width="1000" height="665" style="object-position:30% 40%"><div class="tx"><small><i style="background:var(--blue)"></i>Career tracks</small><h3>Software, PM, marketing &amp; security</h3><p>Structured tracks in software development, project management, digital marketing and cybersecurity, built around projects.</p><a href="#contact">Ask about tracks →</a></div></article>
+<article class="pc"><img src="img/mentor.jpg" alt="A mentor guiding a learner on a tablet" loading="lazy" width="1100" height="732" style="object-position:50% 35%"><div class="tx"><small><i style="background:var(--bg)"></i>One to one</small><h3>Mentorship</h3><p>Personal guidance in entrepreneurship, digital marketing and software development, at your pace.</p><a href="#contact">Apply →</a></div></article>
+</div>
+<div class="wrap"><p class="note">Next cohort dates are announced on this page and by newsletter.</p></div>
 </div>
 </section>
 
@@ -527,7 +534,8 @@ const onScroll=()=>{
 const queue=()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}};
 const relayout=()=>{sizeReel();onScroll()};
 addEventListener('scroll',queue,{passive:true});addEventListener('resize',relayout);PIN.addEventListener?.('change',relayout);
-addEventListener('load',relayout);relayout();
+/* a link to #section can land early, before the reel is sized: jump again once layout settles */
+addEventListener('load',()=>{relayout();const t=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({behavior:'instant',block:'start'})});relayout();
 
 /* footer tiles */
 const tiles=document.getElementById('tiles');
