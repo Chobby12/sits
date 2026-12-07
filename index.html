@@ -5,9 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SITS — Technology, built and taught</title>
 <meta name="claude:search" content="Website redesign for SITS (Seagold Info.Tech Services), a technology and training company. An interactive 3D globe made of coloured tiles assembles in the hero; sections cover services, how projects run, training programmes, team, careers and contact. Light and dark themes with scroll animation, in the style of a modern tech studio site.">
+<meta name="description" content="SITS (Seagold Info.Tech Services) builds software, websites, networks and security for businesses in Abuja, trains learners from kids' coding to AI, and offers bookable workspace at the SITS Hub in Lokogoma.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SITS — Technology, built and taught">
+<meta property="og:description" content="Software, networks and security for businesses, training for every age, and bookable workspace at the SITS Hub in Lokogoma, Abuja.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" type="image/png" href="img/logo-light.png">
+<link rel="apple-touch-icon" href="img/logo-light.png">
 <meta name="theme-color" content="#F5F4F0" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0A0B0E" media="(prefers-color-scheme: dark)">
-<script>document.documentElement.classList.add('js');try{const t=localStorage.getItem('sits-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{const t=localStorage.getItem('sits-theme');if(t){document.documentElement.dataset.theme=t;document.addEventListener('DOMContentLoaded',()=>document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=t==='dark'?'#0A0B0E':'#F5F4F0'))}}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
@@ -107,7 +114,7 @@ h2+.lede{margin-top:20px}
 .hint{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);font:12.5px var(--mono);color:var(--mut);white-space:nowrap}
 @media (hover:none){.hint .hv{display:none}}
 .facts{display:flex;flex-wrap:wrap;gap:12px 40px;padding:22px 0;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
-.facts span{display:flex;align-items:center;gap:10px}.facts i{flex:none;width:10px;height:10px;border-radius:2px}
+.facts span,.facts a{display:flex;align-items:center;gap:10px}.facts a{text-decoration:none;color:var(--ink)}.facts i{flex:none;width:10px;height:10px;border-radius:2px}
 @media(max-width:860px){.hero .in{grid-template-columns:1fr;min-height:0;padding-top:40px}.globe{height:min(420px,92vw);order:2}.facts{gap:12px 28px}}
 @media(max-width:480px){.hero h1{margin:22px 0 18px}.hero .cta{margin-top:28px}.hero .cta .btn{flex:1 1 auto;justify-content:center}}
 
@@ -217,6 +224,8 @@ html:not(.js) .step{opacity:1}
 .fd small{font-weight:400;color:var(--mut)}
 .fd input,.fd select,.fd textarea{width:100%;min-height:48px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:16px/1.4 Geist,system-ui,sans-serif;-webkit-appearance:none;appearance:none;transition:border-color .2s,box-shadow .2s}
 .fd textarea{min-height:96px;resize:vertical}
+.fd input[type=date]{display:block;line-height:22px}
+.fd input[type=date]::-webkit-date-and-time-value{text-align:left;min-height:22px}
 .fd :is(input,select,textarea):focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px color-mix(in srgb,var(--blue) 22%,transparent)}
 .fd :is(input,select,textarea):user-invalid{border-color:var(--red)}
 .fd ::placeholder{color:color-mix(in srgb,var(--mut) 75%,transparent)}
@@ -231,7 +240,7 @@ html:not(.js) .step{opacity:1}
 .seg input:focus-visible+span{outline:2px solid var(--blue);outline-offset:3px}
 .bf .btn{grid-column:1/-1;justify-content:center;margin-top:4px}
 .bfm{grid-column:1/-1;margin:0;font-size:13.5px;color:var(--mut);min-height:20px}
-.bfm:not(:empty){color:var(--ink)}
+.bfm.sent{color:var(--ink)}
 @media(max-width:860px){.bk{grid-template-columns:1fr}}
 @media(max-width:520px){.bf{grid-template-columns:1fr}}
 
@@ -313,7 +322,7 @@ details p a{color:var(--ink)}
 </div>
 <div class="globe" id="globe" aria-label="Interactive globe of SITS-coloured tiles. Drag to spin." role="img"><canvas id="gc"></canvas><span class="hint" aria-hidden="true">Drag to spin<span class="hv"> · hover to lift</span></span></div>
 </div>
-<div class="wrap"><div class="facts r"><span><i style="background:var(--blue)"></i>Software &amp; web</span><span><i style="background:var(--ink)"></i>Networks &amp; security</span><span><i style="background:var(--orange)"></i>Training &amp; mentorship</span><span><i style="background:var(--red)"></i>Lokogoma, Abuja</span></div></div>
+<div class="wrap"><div class="facts r"><span><i style="background:var(--blue)"></i>Software &amp; web</span><span><i style="background:var(--ink)"></i>Networks &amp; security</span><span><i style="background:var(--orange)"></i>Training &amp; mentorship</span><span><i style="background:var(--red)"></i>Lokogoma, Abuja</span><a href="#workspace"><i style="background:var(--mut)"></i>Workspace to book →</a></div></div>
 </section>
 
 <section class="band" id="about">
@@ -451,7 +460,7 @@ details p a{color:var(--ink)}
 <div><small>Abuja time</small><span id="clk">--:--</span> WAT</div>
 <form id="nl"><small><label for="em">Newsletter — cohort dates and news</label></small><div class="nl"><input id="em" type="email" required placeholder="you@email.com" autocomplete="email"><button type="submit">Subscribe</button></div><p class="nlm" id="nlm" aria-live="polite"></p></form>
 </div>
-<div class="foot"><span>© 2026 Seagold Info.Tech Services Ltd</span><span>Software · Networks · Security · Training</span><a href="#top">Back to top ↑</a></div>
+<div class="foot"><span>© 2026 Seagold Info.Tech Services Ltd</span><span>Software · Networks · Security · Training · Workspace</span><a href="#top">Back to top ↑</a></div>
 </div>
 </footer>
 
@@ -462,7 +471,7 @@ const root=document.documentElement, reduce=matchMedia('(prefers-reduced-motion:
 /* theme toggle — respects a theme set by the viewer, remembers the choice (stored value is applied in <head>) */
 const tg=document.getElementById('tg');
 const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
-tg.addEventListener('click',()=>{const n=isDark()?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('sits-theme',n)}catch(e){}});
+tg.addEventListener('click',()=>{const n=isDark()?'light':'dark';root.dataset.theme=n;document.querySelectorAll('meta[name=theme-color]').forEach(m=>m.content=n==='dark'?'#0A0B0E':'#F5F4F0');try{localStorage.setItem('sits-theme',n)}catch(e){}});
 
 /* mobile menu */
 const nav=document.getElementById('nav'),mb=document.getElementById('mb');
@@ -470,6 +479,7 @@ const setMenu=o=>{nav.classList.toggle('open',o);mb.setAttribute('aria-expanded'
 mb.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
 document.getElementById('menu').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);mb.focus()}});
+document.addEventListener('click',e=>{if(nav.classList.contains('open')&&!nav.contains(e.target))setMenu(false)});
 
 /* split headings into words for a staggered reveal */
 for(const h of document.querySelectorAll('.split')){
@@ -533,7 +543,7 @@ const today=new Date();bd.min=new Date(today.getTime()-today.getTimezoneOffset()
 bf.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(bf),v=k=>(d.get(k)||'').toString().trim();
   const body=[`Space: ${v('space')}`,`Start date: ${v('date')}`,`Length: ${v('length')}`,`People: ${v('people')}`,v('company')&&`Company: ${v('company')}`,`Name: ${v('name')}`,`Phone: ${v('phone')}`,`Email: ${v('email')}`,v('notes')&&`\nNotes:\n${v('notes')}`].filter(Boolean).join('\n');
   location.href=`mailto:info@sits.com.ng?subject=${encodeURIComponent(`Workspace booking: ${v('space')}, ${v('date')}`)}&body=${encodeURIComponent(body)}`;
-  bfm.textContent='Your email app should open with the request filled in — press send there to finish. Nothing opened? Email info@sits.com.ng or call 0901 362 0214.'});
+  bfm.classList.add('sent');bfm.textContent='Your email app should open with the request filled in — press send there to finish. Nothing opened? Email info@sits.com.ng or call 0901 362 0214.'});
 document.getElementById('nl').addEventListener('submit',e=>{e.preventDefault();document.getElementById('nlm').textContent='Thanks — sign-ups connect to the mailing list when the site goes live.'});
 
 /* ───────── the SITS globe ───────── */
