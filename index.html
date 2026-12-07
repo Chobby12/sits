@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SITS — Technology, built and taught</title>
 <meta name="claude:search" content="Website redesign for SITS (Seagold Info.Tech Services), a technology and training company. An interactive 3D globe made of coloured tiles assembles in the hero; sections cover services, how projects run, training programmes, team, careers and contact. Light and dark themes with scroll animation, in the style of a modern tech studio site.">
+<meta name="theme-color" content="#F5F4F0" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0A0B0E" media="(prefers-color-scheme: dark)">
+<script>document.documentElement.classList.add('js');try{const t=localStorage.getItem('sits-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
@@ -15,95 +18,102 @@
    COLOUR blue #2F63DE leads, orange #F58A2C supports, red #E0362E is the sharp accent; ink or paper ground
    TYPE   Geist for everything, Instrument Serif italic for the one accent phrase per heading
    LAYOUT full-bleed bands, 1240px content, bento cards, pinned process and a sideways programme reel */
-:root{color-scheme:light dark;
---bg:light-dark(#F5F4F0,#0A0B0E);--bg2:light-dark(#ECEAE4,#0F1115);--card:light-dark(#FFFFFF,#12141A);
---ink:light-dark(#0E0F12,#F1F2F4);--mut:light-dark(#5A5E66,#9BA1AB);--line:light-dark(#DFDCD4,#1F232B);
---blue:#2F63DE;--orange:#F58A2C;--red:#E0362E;--glow:light-dark(rgba(47,99,222,.10),rgba(47,99,222,.22));
---serif:"Instrument Serif",Georgia,serif;--mono:"Geist Mono",ui-monospace,monospace}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+
+/* ───────── tokens ─────────
+   Plain custom properties (not light-dark()) so older iOS/Android browsers still get colours. */
+:root{color-scheme:light;
+--bg:#F5F4F0;--bg2:#ECEAE4;--card:#FFFFFF;--ink:#0E0F12;--mut:#5A5E66;--line:#DFDCD4;--glow:rgba(47,99,222,.10);
+--blue:#2F63DE;--orange:#F58A2C;--red:#E0362E;
+--serif:"Instrument Serif",Georgia,serif;--mono:"Geist Mono",ui-monospace,monospace;
+--max:1240px;--gut:max(4vw,18px);--edge:max(var(--gut),calc((100% - var(--max))/2 + var(--gut)));
+--ease:cubic-bezier(.2,.8,.2,1);--nav-h:76px}
+:root[data-theme=dark]{color-scheme:dark;--bg:#0A0B0E;--bg2:#0F1115;--card:#12141A;--ink:#F1F2F4;--mut:#9BA1AB;--line:#1F232B;--glow:rgba(47,99,222,.22)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){color-scheme:dark;--bg:#0A0B0E;--bg2:#0F1115;--card:#12141A;--ink:#F1F2F4;--mut:#9BA1AB;--line:#1F232B;--glow:rgba(47,99,222,.22)}}
+@media (max-width:860px){:root{--nav-h:64px}}
+
+/* ───────── base ───────── */
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:80px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background .5s,color .5s}
-a{color:inherit}img{display:block;max-width:100%}
+html{scroll-padding-top:calc(var(--nav-h) + 8px);-webkit-text-size-adjust:100%;text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip;transition:background-color .5s,color .5s}
+a{color:inherit}img{display:block;max-width:100%;height:auto}
+p{text-wrap:pretty}
 em{font-family:var(--serif);font-style:italic;font-weight:400;letter-spacing:-.01em}
-.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,18px)}
-.band{padding:clamp(88px,11vw,160px) 0}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+.band{padding:clamp(72px,11vw,160px) 0}
+.alt{background:var(--bg2)}
 h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.04em;text-wrap:balance}
-h2{font-size:clamp(38px,5.2vw,68px);line-height:1}
+h2{font-size:clamp(36px,5.2vw,68px);line-height:1}
 .lede{font-size:clamp(17px,1.4vw,19px);color:var(--mut);max-width:560px;margin:0}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:500 15px/1 Geist,sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:transform .25s,background .3s,color .3s}
-.btn:hover{transform:translateY(-2px)}
+h2+.lede{margin-top:20px}
+.note{font-size:13px;color:var(--mut);margin:16px 0 0}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;font:500 15px/1 Geist,sans-serif;text-decoration:none;white-space:nowrap;border:1px solid transparent;cursor:pointer;transition:transform .25s,background-color .3s,color .3s}
 .b1{background:var(--ink);color:var(--bg)}.b2{border-color:var(--line);background:var(--card)}
 :focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:6px}
-.r{opacity:0;transform:translateY(28px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0)*90ms)}
-.r.on{opacity:1;transform:none}
-.w{display:inline-block;opacity:0;transform:translateY(.5em);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*45ms)}
+.skip{position:absolute;left:12px;top:-60px;z-index:100;padding:10px 16px;border-radius:999px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500;transition:top .2s}
+.skip:focus{top:12px}
+/* reveal: content stays visible if the script never runs */
+.js .r{opacity:0;transform:translateY(28px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0)*90ms)}
+.js .r.on{opacity:1;transform:none}
+.w{display:inline-block;opacity:0;transform:translateY(.5em);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:calc(var(--i)*45ms)}
 .on .w{opacity:1;transform:none}
 .lgD{display:none}:root[data-theme=dark] .lgD{display:block}:root[data-theme=dark] .lgL{display:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .lgD{display:block}:root:not([data-theme=light]) .lgL{display:none}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.r,.w{opacity:1;transform:none}}
-</style>
-</head>
-<body>
+@media (hover:hover){.btn:hover{transform:translateY(-2px)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .r,.w{opacity:1;transform:none}}
 
-<style>
-.nav{position:sticky;top:0;z-index:50;transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+/* ───────── nav ───────── */
+.nav{position:sticky;top:0;z-index:50;transition:transform .45s var(--ease)}
 .nav.hid{transform:translateY(-100%)}
-.nav .in{display:flex;align-items:center;gap:12px;height:76px}
+.nav .in{display:flex;align-items:center;gap:12px;height:var(--nav-h)}
 .nav::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line);z-index:-1}
+.nav .lg{flex:none}
 .nav .lg img{height:46px;width:auto}
 .nav nav{display:flex;margin-left:auto;font-size:14.5px;color:var(--mut)}
-.nav nav a{text-decoration:none;padding:12px 14px;transition:color .2s}.nav nav a:hover{color:var(--ink)}
-.tg{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
-.tg svg{width:18px;height:18px}.tg .sun{display:none}
+.nav nav a{text-decoration:none;padding:12px 14px;transition:color .2s}
+@media (hover:hover){.nav nav a:hover{color:var(--ink)}}
+.tg,.mb{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.tg svg,.mb svg{width:18px;height:18px}.tg .sun{display:none}
 :root[data-theme=dark] .tg .sun{display:block}:root[data-theme=dark] .tg .moon{display:none}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .tg .sun{display:block}:root:not([data-theme=light]) .tg .moon{display:none}}
+.mb{display:none}
+.mb path{transition:transform .3s var(--ease),opacity .2s;transform-origin:12px 12px}
+.nav.open .mb .l1{transform:translateY(4px) rotate(45deg)}.nav.open .mb .l2{transform:translateY(-4px) rotate(-45deg)}
 .nav .btn{min-height:44px;padding:0 18px;font-size:14px}
-@media(max-width:860px){.nav nav{display:none}.nav .tg{margin-left:auto}}
-</style>
-<header class="nav" id="nav"><div class="wrap in">
-<a class="lg" href="#top" aria-label="SITS — Seagold Info.Tech Services, home"><img class="lgL" src="img/logo-light.png" alt="SITS"><img class="lgD" src="img/logo-dark.png" alt="SITS"></a>
-<nav aria-label="Main"><a href="#services">Services</a><a href="#process">Process</a><a href="#training">Training</a><a href="#team">Team</a><a href="#careers">Careers</a></nav>
-<button class="tg" id="tg" type="button" aria-label="Switch light or dark theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
-<a class="btn b1" href="#contact">Start a project</a>
-</div></header>
+@media(max-width:860px){
+  .nav .lg img{height:40px}
+  .mb{display:grid;margin-left:auto}
+  .nav nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;padding:4px var(--gut) 16px;background:var(--bg);border-bottom:1px solid var(--line);font-size:18px;color:var(--ink);box-shadow:0 24px 40px -24px rgba(0,0,0,.25)}
+  .nav.open nav{display:flex}
+  .nav nav a{padding:14px 0;border-top:1px solid var(--line)}
+  .nav nav a:first-child{border-top:0}
+}
+@media(max-width:380px){.nav .btn{display:none}}
 
-<style>
+/* ───────── hero ───────── */
 .hero{position:relative;overflow:hidden}
-.hero .in{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:24px;min-height:min(860px,calc(100svh - 76px));padding-top:24px;padding-bottom:40px}
-.pill{display:inline-flex;align-items:center;gap:10px;min-height:38px;padding:0 16px 0 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13.5px;text-decoration:none;color:var(--mut)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:center;gap:24px;min-height:min(860px,calc(100svh - var(--nav-h)));padding-top:24px;padding-bottom:40px}
+.pill{display:inline-flex;align-items:center;gap:10px;min-height:38px;padding:4px 16px 4px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:13.5px;line-height:1.3;text-decoration:none;color:var(--mut)}
 .pill b{font-weight:500;color:var(--ink)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 0 rgba(245,138,44,.6);animation:ping 2s infinite}
+.dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--orange);box-shadow:0 0 0 0 rgba(245,138,44,.6);animation:ping 2s infinite}
 @keyframes ping{70%{box-shadow:0 0 0 8px rgba(245,138,44,0)}100%{box-shadow:0 0 0 0 rgba(245,138,44,0)}}
-.hero h1{font-size:clamp(46px,6vw,88px);line-height:.98;letter-spacing:-.05em;margin:28px 0 24px}
+.hero h1{font-size:clamp(40px,6vw,88px);line-height:.98;letter-spacing:-.05em;margin:28px 0 24px}
 .hero .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
-.globe{position:relative;height:min(720px,72vw);cursor:grab;touch-action:pan-y}
+.globe{position:relative;height:min(720px,72vw);cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .globe:active{cursor:grabbing}
 .globe canvas{position:absolute;inset:0;width:100%;height:100%}
 .globe::before{content:"";position:absolute;inset:12%;border-radius:50%;background:radial-gradient(closest-side,var(--glow),transparent);filter:blur(10px)}
 .hint{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);font:12.5px var(--mono);color:var(--mut);white-space:nowrap}
+@media (hover:none){.hint .hv{display:none}}
 .facts{display:flex;flex-wrap:wrap;gap:12px 40px;padding:22px 0;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}
-.facts span{display:flex;align-items:center;gap:10px}.facts i{width:10px;height:10px;border-radius:2px}
-@media(max-width:860px){.hero .in{grid-template-columns:1fr;min-height:0;padding-top:40px}.globe{height:min(420px,92vw);order:2}}
-</style>
-<section class="hero" id="top">
-<div class="wrap in">
-<div>
-<a class="pill r" href="#training"><span class="dot"></span><b>Kids Coding Bootcamp</b> enrolling now →</a>
-<h1 class="split">Technology, built <em>and taught</em> in Abuja.</h1>
-<p class="lede r" style="--d:3">SITS designs, builds and secures the software and networks businesses run on — then trains the next generation of builders, from their first line of code.</p>
-<div class="cta r" style="--d:4"><a class="btn b1" href="#contact">Start a project →</a><a class="btn b2" href="#training">Explore training</a></div>
-</div>
-<div class="globe" id="globe" aria-label="Interactive globe of SITS-coloured tiles. Drag to spin." role="img"><canvas id="gc"></canvas><span class="hint">Drag to spin · hover to lift</span></div>
-</div>
-<div class="wrap"><div class="facts r"><span><i style="background:var(--blue)"></i>Software &amp; web</span><span><i style="background:var(--ink)"></i>Networks &amp; security</span><span><i style="background:var(--orange)"></i>Training &amp; mentorship</span><span><i style="background:var(--red)"></i>Lokogoma, Abuja</span></div></div>
-</section>
+.facts span{display:flex;align-items:center;gap:10px}.facts i{flex:none;width:10px;height:10px;border-radius:2px}
+@media(max-width:860px){.hero .in{grid-template-columns:1fr;min-height:0;padding-top:40px}.globe{height:min(420px,92vw);order:2}.facts{gap:12px 28px}}
+@media(max-width:480px){.hero h1{margin:22px 0 18px}.hero .cta{margin-top:28px}.hero .cta .btn{flex:1 1 auto;justify-content:center}}
 
-<style>
+/* ───────── two halves ───────── */
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:56px}
 .side{position:relative;border-radius:24px;overflow:hidden;min-height:560px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;text-decoration:none;isolation:isolate}
-.side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.side:hover img{transform:scale(1.05)}
+.side img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform 1.2s var(--ease)}
 .side::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to top,rgba(6,7,10,.88) 0%,rgba(6,7,10,.35) 45%,rgba(6,7,10,0) 70%)}
 .side .tx{padding:clamp(24px,3vw,40px)}
 .side small{font-size:14px;opacity:.85}
@@ -111,25 +121,14 @@ h2{font-size:clamp(38px,5.2vw,68px);line-height:1}
 .side p{margin:0 0 22px;max-width:440px;font-size:16px;opacity:.88}
 .side .go{display:inline-flex;align-items:center;gap:10px;font-weight:500}
 .side .go span{width:40px;height:40px;border-radius:50%;background:#fff;color:#0A0B0E;display:grid;place-items:center;transition:transform .3s}
-.side:hover .go span{transform:rotate(-45deg)}
-@media(max-width:760px){.two{grid-template-columns:1fr}.side{min-height:440px}}
-</style>
-<section class="band" id="about">
-<div class="wrap">
-<h2 class="split">Two halves of <em>one company.</em></h2>
-<p class="lede r" style="margin-top:20px">Most firms either build technology or teach it. SITS does both — under one roof in Lokogoma — so our engineers teach, and our students learn from working engineers.</p>
-<div class="two">
-<a class="side r" href="#services"><img src="img/stairs.jpg" alt="Two SITS engineers reviewing work on a tablet" loading="lazy" style="object-position:50% 30%"><div class="tx"><small>For businesses</small><h3>We <em>build</em> it.</h3><p>Websites, apps, networks, hosting and security — engineered, launched and looked after by one accountable team.</p><span class="go"><span>→</span>See services</span></div></a>
-<a class="side r" style="--d:1" href="#training"><img src="img/students.jpg" alt="Two students in school uniform working on laptops" loading="lazy" style="object-position:35% 40%"><div class="tx"><small>For learners</small><h3>We <em>teach</em> it.</h3><p>Coding for children, AI for professionals, career tracks and one-to-one mentorship — in our hub and online.</p><span class="go"><span>→</span>See programmes</span></div></a>
-</div>
-</div>
-</section>
+@media (hover:hover){.side:hover img{transform:scale(1.05)}.side:hover .go span{transform:rotate(-45deg)}}
+@media(max-width:760px){.two{grid-template-columns:1fr;margin-top:40px}.side{min-height:clamp(380px,110vw,460px)}}
 
-<style>
+/* ───────── services bento ───────── */
 .bento{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin-top:56px}
 .c{position:relative;border:1px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden;display:flex;flex-direction:column}
 .c::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(420px circle at var(--x,50%) var(--y,0%),var(--glow),transparent 60%)}
-.c:hover::before{opacity:1}
+@media (hover:hover){.c:hover::before{opacity:1}}
 .c .vis{height:230px;border-bottom:1px solid var(--line);position:relative;overflow:hidden}
 .c .tx{padding:26px 28px 28px}
 .c h3{font-size:24px;letter-spacing:-.03em;display:flex;align-items:center;gap:10px}
@@ -137,53 +136,176 @@ h2{font-size:clamp(38px,5.2vw,68px);line-height:1}
 .c p{margin:8px 0 16px;color:var(--mut);font-size:15.5px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:13px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);color:var(--mut)}
 .s4{grid-column:span 4}.s2{grid-column:span 2}.s3{grid-column:span 3}
-.code{position:absolute;inset:22px 22px 0;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:var(--bg);font:13.5px/1.85 var(--mono);padding:14px 18px;white-space:pre;color:var(--mut)}
+.code{position:absolute;inset:22px 22px 0;border:1px solid var(--line);border-bottom:0;border-radius:12px 12px 0 0;background:var(--bg);font:13.5px/1.85 var(--mono);padding:14px 18px;white-space:pre;overflow:hidden;color:var(--mut)}
 .code .k{color:var(--orange)}.code .s{color:var(--blue)}.cur{display:inline-block;width:8px;height:15px;background:var(--ink);vertical-align:-2px;animation:blink 1s steps(1) infinite}
 @keyframes blink{50%{opacity:0}}
 .stat{position:absolute;inset:18px;display:flex;flex-direction:column;justify-content:center;gap:6px}
-.stat div{display:flex;justify-content:space-between;align-items:center;padding:8px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:14px}
+.stat div{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 13px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font-size:14px;white-space:nowrap}
 .stat em{font:12.5px var(--mono);color:var(--mut);font-style:normal;display:flex;align-items:center;gap:8px}
 .stat em::before{content:"";width:7px;height:7px;border-radius:50%;background:#2DBE6C;box-shadow:0 0 0 3px rgba(45,190,108,.18)}
 .bars{position:absolute;inset:26px 26px 0;display:flex;align-items:flex-end;gap:6px}
-.bars span{flex:1;border-radius:5px 5px 0 0;background:var(--line);height:4%;transition:height 1.2s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i)*55ms)}
+.bars span{flex:1;border-radius:5px 5px 0 0;background:var(--line);height:4%;transition:height 1.2s var(--ease);transition-delay:calc(var(--i)*55ms)}
 .bars span.hot{background:var(--orange)}
 .lbl{position:absolute;left:26px;top:20px;font:12.5px var(--mono);color:var(--mut);z-index:1}
 .prog{position:absolute;inset:26px;display:flex;flex-direction:column;justify-content:center;gap:18px}
-.prog div{display:grid;gap:8px;font-size:14px}.prog b{font-weight:500;display:flex;justify-content:space-between}.prog b small{font:12.5px var(--mono);color:var(--mut)}
+.prog div{display:grid;gap:8px;font-size:14px}.prog b{font-weight:500;display:flex;justify-content:space-between;gap:10px}.prog b small{font:12.5px var(--mono);color:var(--mut);white-space:nowrap}
 .prog u{display:block;height:7px;border-radius:9px;background:var(--line);overflow:hidden;text-decoration:none}
-.prog u s{display:block;height:100%;width:0;border-radius:9px;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.prog u s{display:block;height:100%;width:0;border-radius:9px;transition:width 1.4s var(--ease)}
 .on .bars span{height:var(--h)}.on .prog u s{width:var(--w)}
-@media(max-width:900px){.s4,.s2,.s3{grid-column:span 6}}
-</style>
-<section class="band" id="services" style="background:var(--bg2)">
-<div class="wrap">
-<h2 class="split">Everything your business <em>runs on.</em></h2>
-<p class="lede r" style="margin-top:20px">Fourteen services in four disciplines — from your first website to the network underneath it, and the people who keep it all running.</p>
-<div class="bento">
-<article class="c s4 r"><div class="vis"><div class="code" id="code"></div></div><div class="tx"><h3><i style="background:var(--blue)"></i>Build</h3><p>Custom software engineered around how your business actually works — then launched on schedule.</p><div class="tags"><span>Websites</span><span>Web &amp; mobile apps</span><span>eCommerce</span><span>eBrochures</span></div></div></article>
-<article class="c s2 r" style="--d:1"><div class="vis"><div class="stat"><div>Office network<em>Operational</em></div><div>Business email<em>Operational</em></div><div>Firewall<em>Protected</em></div><div>Backups<em>Nightly</em></div></div></div><div class="tx"><h3><i style="background:var(--ink)"></i>Connect</h3><p>Networks, hosting and email that stay up, and security that holds.</p><div class="tags"><span>Networks</span><span>Hosting &amp; email</span><span>Cybersecurity</span><span>QR &amp; barcodes</span></div></div></article>
-<article class="c s3 r"><div class="vis"><span class="lbl">Search visibility</span><div class="bars" id="bars"></div></div><div class="tx"><h3><i style="background:var(--orange)"></i>Grow</h3><p>Get found, get chosen, and know which part of your marketing is actually working.</p><div class="tags"><span>SEO</span><span>Digital marketing</span><span>IT consulting</span></div></div></article>
-<article class="c s3 r" style="--d:1"><div class="vis"><div class="prog"><div><b>Web development<small>Week 6 of 8</small></b><u><s style="--w:75%;background:var(--blue)"></s></u></div><div><b>Cybersecurity<small>Week 4 of 8</small></b><u><s style="--w:50%;background:var(--red)"></s></u></div><div><b>Digital marketing<small>Week 2 of 8</small></b><u><s style="--w:25%;background:var(--orange)"></s></u></div></div></div><div class="tx"><h3><i style="background:var(--red)"></i>Teach</h3><p>Technology in classrooms, and practical skills that stay with people.</p><div class="tags"><span>ICT in education</span><span>Digital skills</span><span>Mentorship</span></div></div></article>
-</div>
-<p style="font-size:13px;color:var(--mut);margin:16px 0 0">Interface panels are illustrations, not live client data.</p>
-</div>
-</section>
+/* reduced motion or no script: show the finished panels */
+@media (prefers-reduced-motion:reduce){.bars span{height:var(--h)}.prog u s{width:var(--w)}}
+html:not(.js) .prog u s{width:var(--w)}
+/* tablet: Build and Connect full width, Grow and Teach side by side */
+@media(max-width:1000px){.s4,.s2{grid-column:span 6}}
+@media(max-width:640px){.bento{margin-top:40px;gap:12px}.s3{grid-column:span 6}.c .vis{height:200px}.c .tx{padding:22px 22px 24px}.code{inset:18px 18px 0;font-size:12px;padding:12px 14px}.c h3{font-size:22px}}
 
-<style>
+/* ───────── process ───────── */
 .proc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,96px)}
 .proc .stick{position:sticky;top:120px;align-self:start}
-.meter{display:flex;gap:6px;margin-top:40px}.meter span{height:6px;flex:1;border-radius:6px;background:var(--line);transition:background .5s}
+.meter{display:flex;gap:6px;margin-top:40px}.meter span{height:6px;flex:1;border-radius:6px;background:var(--line);transition:background-color .5s}
 .meter span.a{background:var(--blue)}
 .step{padding:44px 0;border-top:1px solid var(--line);opacity:.32;transition:opacity .6s}
 .step.a{opacity:1}
+html:not(.js) .step{opacity:1}
 .step small{font:13px var(--mono);color:var(--mut)}
-.step h3{font-size:clamp(30px,3.2vw,44px);margin:12px 0 12px}
+.step h3{font-size:clamp(28px,3.2vw,44px);margin:12px 0}
 .step p{margin:0;color:var(--mut);max-width:520px;font-size:17px}
-@media(max-width:860px){.proc{grid-template-columns:1fr}.proc .stick{position:static}.step{opacity:1}}
+@media(max-width:860px){.proc{grid-template-columns:1fr}.proc .stick{position:static}.meter{display:none}.step{opacity:1;padding:32px 0}.step p{font-size:16px}}
+
+/* ───────── training reel ─────────
+   Pinned sideways scroll on wide, tall-enough screens; a swipeable row everywhere else.
+   Keep this query in step with PIN in the script. */
+.reel{position:relative;background:var(--ink);color:var(--bg)}
+.reel .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(24px,4.5svh,40px)}
+.reel .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
+.reel .lede{margin:0;color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.reel .note{margin:0;color:color-mix(in srgb,var(--bg) 60%,var(--ink))}
+.track{display:flex;gap:18px;padding:0 var(--edge);will-change:transform}
+.pc{flex:none;width:min(440px,78vw);border-radius:22px;overflow:hidden;background:color-mix(in srgb,var(--bg) 8%,var(--ink));border:1px solid color-mix(in srgb,var(--bg) 14%,var(--ink));display:flex;flex-direction:column}
+.pc img{height:min(300px,32svh);width:100%;object-fit:cover}
+.pc .tx{padding:24px 26px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.pc small{font:12.5px var(--mono);color:color-mix(in srgb,var(--bg) 65%,var(--ink))}
+.pc h3{font-size:clamp(24px,2.4vw,30px);line-height:1.05}
+.pc p{margin:0;font-size:15.5px;color:color-mix(in srgb,var(--bg) 72%,var(--ink));flex:1}
+.pc a{align-self:flex-start;margin-top:8px;min-height:44px;display:inline-flex;align-items:center;gap:8px;font-weight:500;text-decoration:none;border-bottom:1px solid currentColor}
+.pc i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px}
+@media(max-width:860px),(max-height:600px){
+  .reel{height:auto!important}
+  .reel .pin{position:static;height:auto;padding:clamp(72px,11vw,120px) 0;gap:32px}
+  .track{overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge);overscroll-behavior-x:contain;scrollbar-width:thin;transform:none!important;padding-bottom:6px}
+  .pc{scroll-snap-align:start}
+  .pc img{height:clamp(180px,48vw,260px)}
+  .pc .tx{padding:20px 22px 22px}
+}
+
+/* ───────── team ───────── */
+.team{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-top:56px}
+.ph{border-radius:24px;overflow:hidden;height:clamp(320px,44vw,600px)}
+.ph img{width:100%;height:118%;object-fit:cover;object-position:50% 30%;will-change:transform}
+.ppl{border:1px solid var(--line);border-radius:24px;background:var(--card);padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;justify-content:space-between;gap:32px}
+.ppl ul{margin:0;padding:0}
+.ppl li{list-style:none;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;padding:16px 0;border-top:1px solid var(--line)}
+.ppl b{font-weight:500;font-size:19px;letter-spacing:-.02em}
+.ppl span{font-size:14px;color:var(--mut);text-align:right}
+.hq p{margin:18px 0 0;font-size:18px;line-height:1.45;letter-spacing:-.01em;max-width:34ch}
+.mini{display:grid;grid-template-columns:repeat(2,14px);gap:4px}.mini i{width:14px;height:14px;border-radius:3px}
+@media(max-width:860px){.team{grid-template-columns:1fr;margin-top:40px}.hq p{max-width:none}}
+@media(max-width:480px){.ppl b{font-size:17px}.ppl li{padding:14px 0}}
+
+/* ───────── careers + faq ───────── */
+.cf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px)}
+.job{margin-top:32px;border-top:1px solid var(--line)}
+.job a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 16px;min-height:72px;padding:12px 0;border-bottom:1px solid var(--line);text-decoration:none;font-size:clamp(17px,1.6vw,19px);font-weight:500;letter-spacing:-.02em;transition:padding .3s}
+.job a span{color:var(--mut);font-size:14px;font-weight:400}
+@media (hover:hover){.job a:hover{padding-left:10px}}
+.qh{font-size:15px;font-weight:500;color:var(--mut);letter-spacing:0;margin-bottom:8px}
+details{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:76px;padding:12px 0;font-size:clamp(17px,1.6vw,19px);font-weight:500;letter-spacing:-.02em}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-style:normal;transition:transform .35s}
+details[open] summary i{transform:rotate(45deg)}
+details p{margin:0 0 24px;color:var(--mut);max-width:520px}
+@media(max-width:860px){.cf{grid-template-columns:1fr}}
+
+/* ───────── contact / footer ───────── */
+.end{position:relative;overflow:hidden;background:var(--blue);color:#fff;padding-bottom:0}
+.end .wrap{position:relative;z-index:1}
+.end h2{font-size:clamp(44px,10vw,150px);line-height:.92;letter-spacing:-.055em;max-width:12ch}
+.end :focus-visible{outline-color:#fff}
+.mail{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:48px}
+.mail a{font-size:clamp(24px,3.4vw,44px);font-weight:500;letter-spacing:-.03em;text-decoration:none;border-bottom:2px solid rgba(255,255,255,.5);overflow-wrap:anywhere}
+.cp{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:500 14px Geist,sans-serif;cursor:pointer;transition:background-color .2s}
+@media (hover:hover){.cp:hover{background:rgba(255,255,255,.12)}}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:28px;margin-top:64px;padding-top:28px;border-top:1px solid rgba(255,255,255,.3);font-size:15.5px}
+.info small{display:block;font-size:13px;opacity:.85;margin-bottom:6px}
+.info a{text-decoration:none}
+.nl{display:flex;background:#fff;border-radius:999px;padding:4px;max-width:360px}
+.nl:focus-within{outline:2px solid #fff;outline-offset:3px}
+.nl input{flex:1;width:100%;border:0;background:transparent;padding:0 16px;font:16px Geist,sans-serif;color:#0E0F12;min-height:44px;outline:0}
+.nl input::placeholder{color:#6B6F77}
+.nl button{flex:none;border:0;border-radius:999px;background:#0E0F12;color:#fff;font:500 14px Geist,sans-serif;padding:0 18px;min-height:44px;cursor:pointer}
+.nlm{font-size:13.5px;margin:8px 0 0;opacity:.9;min-height:20px}
+.tiles{position:absolute;right:-40px;top:-250px;width:420px;height:420px;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;opacity:.9;transform:rotate(8deg);pointer-events:none}
+.tiles span{border-radius:6px;background:rgba(255,255,255,.1)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding:28px 0 max(28px,env(safe-area-inset-bottom));margin-top:80px;border-top:1px solid rgba(255,255,255,.3);font-size:13.5px;opacity:.9}
+.foot a{text-decoration:none}
+@media(max-width:860px){.tiles{width:260px;height:260px;right:-80px;top:-40px;opacity:.5}.mail{margin-top:36px}.info{margin-top:48px}.foot{margin-top:56px}}
+@media(max-width:480px){.foot{flex-direction:column}}
 </style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="nav" id="nav"><div class="wrap in">
+<a class="lg" href="#top" aria-label="SITS — Seagold Info.Tech Services, home"><img class="lgL" src="img/logo-light.png" alt="SITS" width="153" height="138"><img class="lgD" src="img/logo-dark.png" alt="SITS" width="153" height="138"></a>
+<nav id="menu" aria-label="Main"><a href="#services">Services</a><a href="#process">Process</a><a href="#training">Training</a><a href="#team">Team</a><a href="#careers">Careers</a></nav>
+<button class="mb" id="mb" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path class="l1" d="M4 8h16"/><path class="l2" d="M4 16h16"/></svg></button>
+<button class="tg" id="tg" type="button" aria-label="Switch light or dark theme"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/></svg></button>
+<a class="btn b1" href="#contact">Start a project</a>
+</div></header>
+
+<main id="main">
+<section class="hero" id="top">
+<div class="wrap in">
+<div>
+<a class="pill r" href="#training"><span class="dot"></span><span><b>Kids Coding Bootcamp</b> enrolling now →</span></a>
+<h1 class="split">Technology, built <em>and taught</em> in Abuja.</h1>
+<p class="lede r" style="--d:3">SITS designs, builds and secures the software and networks businesses run on — then trains the next generation of builders, from their first line of code.</p>
+<div class="cta r" style="--d:4"><a class="btn b1" href="#contact">Start a project →</a><a class="btn b2" href="#training">Explore training</a></div>
+</div>
+<div class="globe" id="globe" aria-label="Interactive globe of SITS-coloured tiles. Drag to spin." role="img"><canvas id="gc"></canvas><span class="hint" aria-hidden="true">Drag to spin<span class="hv"> · hover to lift</span></span></div>
+</div>
+<div class="wrap"><div class="facts r"><span><i style="background:var(--blue)"></i>Software &amp; web</span><span><i style="background:var(--ink)"></i>Networks &amp; security</span><span><i style="background:var(--orange)"></i>Training &amp; mentorship</span><span><i style="background:var(--red)"></i>Lokogoma, Abuja</span></div></div>
+</section>
+
+<section class="band" id="about">
+<div class="wrap">
+<h2 class="split">Two halves of <em>one company.</em></h2>
+<p class="lede r">Most firms either build technology or teach it. SITS does both — under one roof in Lokogoma — so our engineers teach, and our students learn from working engineers.</p>
+<div class="two">
+<a class="side r" href="#services"><img src="img/stairs.jpg" alt="Two SITS engineers reviewing work on a tablet" loading="lazy" style="object-position:50% 30%"><div class="tx"><small>For businesses</small><h3>We <em>build</em> it.</h3><p>Websites, apps, networks, hosting and security — engineered, launched and looked after by one accountable team.</p><span class="go"><span aria-hidden="true">→</span>See services</span></div></a>
+<a class="side r" style="--d:1" href="#training"><img src="img/students.jpg" alt="Two students in school uniform working on laptops" loading="lazy" style="object-position:35% 40%"><div class="tx"><small>For learners</small><h3>We <em>teach</em> it.</h3><p>Coding for children, AI for professionals, career tracks and one-to-one mentorship — in our hub and online.</p><span class="go"><span aria-hidden="true">→</span>See programmes</span></div></a>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="services">
+<div class="wrap">
+<h2 class="split">Everything your business <em>runs on.</em></h2>
+<p class="lede r">Fourteen services in four disciplines — from your first website to the network underneath it, and the people who keep it all running.</p>
+<div class="bento">
+<article class="c s4 r"><div class="vis" aria-hidden="true"><div class="code" id="code"></div></div><div class="tx"><h3><i style="background:var(--blue)"></i>Build</h3><p>Custom software engineered around how your business actually works — then launched on schedule.</p><div class="tags"><span>Websites</span><span>Web &amp; mobile apps</span><span>eCommerce</span><span>eBrochures</span></div></div></article>
+<article class="c s2 r" style="--d:1"><div class="vis" aria-hidden="true"><div class="stat"><div>Office network<em>Operational</em></div><div>Business email<em>Operational</em></div><div>Firewall<em>Protected</em></div><div>Backups<em>Nightly</em></div></div></div><div class="tx"><h3><i style="background:var(--ink)"></i>Connect</h3><p>Networks, hosting and email that stay up, and security that holds.</p><div class="tags"><span>Networks</span><span>Hosting &amp; email</span><span>Cybersecurity</span><span>QR &amp; barcodes</span></div></div></article>
+<article class="c s3 r"><div class="vis" aria-hidden="true"><span class="lbl">Search visibility</span><div class="bars" id="bars"></div></div><div class="tx"><h3><i style="background:var(--orange)"></i>Grow</h3><p>Get found, get chosen, and know which part of your marketing is actually working.</p><div class="tags"><span>SEO</span><span>Digital marketing</span><span>IT consulting</span></div></div></article>
+<article class="c s3 r" style="--d:1"><div class="vis" aria-hidden="true"><div class="prog"><div><b>Web development<small>Week 6 of 8</small></b><u><s style="--w:75%;background:var(--blue)"></s></u></div><div><b>Cybersecurity<small>Week 4 of 8</small></b><u><s style="--w:50%;background:var(--red)"></s></u></div><div><b>Digital marketing<small>Week 2 of 8</small></b><u><s style="--w:25%;background:var(--orange)"></s></u></div></div></div><div class="tx"><h3><i style="background:var(--red)"></i>Teach</h3><p>Technology in classrooms, and practical skills that stay with people.</p><div class="tags"><span>ICT in education</span><span>Digital skills</span><span>Mentorship</span></div></div></article>
+</div>
+<p class="note">Interface panels are illustrations, not live client data.</p>
+</div>
+</section>
+
 <section class="band" id="process">
 <div class="wrap proc">
-<div class="stick"><h2 class="split">How a project <em>runs.</em></h2><p class="lede r" style="margin-top:20px">One team from the first conversation to the years of support after launch — so nothing gets lost between handovers.</p><div class="meter" id="meter"><span></span><span></span><span></span><span></span></div></div>
+<div class="stick"><h2 class="split">How a project <em>runs.</em></h2><p class="lede r">One team from the first conversation to the years of support after launch — so nothing gets lost between handovers.</p><div class="meter" id="meter" aria-hidden="true"><span></span><span></span><span></span><span></span></div></div>
 <div id="steps">
 <div class="step"><small>Week 1</small><h3>Listen</h3><p>We sit with you and the people who'll use the system, map how work really flows, and agree on what success looks like before anything is drawn.</p></div>
 <div class="step"><small>Weeks 2–3</small><h3>Design</h3><p>Clickable designs and a clear technical plan — screens, infrastructure, security and cost — signed off by you before a line is built.</p></div>
@@ -191,53 +313,28 @@ h2{font-size:clamp(38px,5.2vw,68px);line-height:1}
 <div class="step"><small>After launch</small><h3>Support &amp; train</h3><p>We train your team to run it, monitor what we've set up, and stay on call. Your staff can join our courses to go deeper.</p></div>
 </div>
 </div>
-<div class="wrap"><p style="font-size:13px;color:var(--mut);margin:24px 0 0">Timelines shown are typical and vary by project.</p></div>
+<div class="wrap"><p class="note" style="margin-top:24px">Timelines shown are typical and vary by project.</p></div>
 </section>
 
-<style>
-.reel{position:relative;background:var(--ink);color:var(--bg)}
-.reel .pin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:40px}
-.reel .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px}
-.reel .lede{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
-.track{display:flex;gap:18px;padding:0 max(4vw,18px);will-change:transform}
-.pc{flex:none;width:min(440px,78vw);border-radius:22px;overflow:hidden;background:color-mix(in srgb,var(--bg) 8%,var(--ink));border:1px solid color-mix(in srgb,var(--bg) 14%,var(--ink));display:flex;flex-direction:column}
-.pc img{height:min(300px,34svh);width:100%;object-fit:cover}
-.pc .tx{padding:24px 26px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
-.pc small{font:12.5px var(--mono);color:color-mix(in srgb,var(--bg) 65%,var(--ink))}
-.pc h3{font-size:30px;line-height:1.02}
-.pc p{margin:0;font-size:15.5px;color:color-mix(in srgb,var(--bg) 72%,var(--ink));flex:1}
-.pc a{align-self:flex-start;margin-top:8px;min-height:44px;display:inline-flex;align-items:center;gap:8px;font-weight:500;text-decoration:none;border-bottom:1px solid currentColor}
-.pc i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:8px}
-@media(max-width:860px){.reel{height:auto!important}.reel .pin{position:static;height:auto;padding:88px 0}.track{overflow-x:auto;scroll-snap-type:x mandatory;transform:none!important}.pc{scroll-snap-align:start}}
-</style>
 <section class="reel" id="training">
 <div class="pin">
 <div class="wrap head"><h2 class="split">Learning happens <em>in the room.</em></h2><p class="lede r">Small groups, real projects, and an instructor who builds for a living — at the SITS Hub in Lokogoma and online.</p></div>
 <div class="track" id="track">
-<article class="pc"><img src="img/student.jpg" alt="A student smiling at her laptop during a SITS class" loading="lazy" style="object-position:40% 30%"><div class="tx"><small><i style="background:var(--orange)"></i>For children · holiday cohorts</small><h3>Kids Coding Bootcamp</h3><p>Children learn by making — games, animations and stories — starting with blocks and moving on to real code.</p><a href="#contact">Enrol your child →</a></div></article>
-<article class="pc"><img src="img/hero-classroom.jpg" alt="A full SITS classroom of learners on laptops" loading="lazy" style="object-position:50% 60%"><div class="tx"><small><i style="background:var(--red)"></i>Three days · hybrid</small><h3>AI Masterclass</h3><p>An intensive on putting AI to work: practical tools, real workflows, and what to automate first — in Abuja or online.</p><a href="#contact">Register interest →</a></div></article>
-<article class="pc"><img src="img/students.jpg" alt="Two students working on laptops" loading="lazy" style="object-position:30% 40%"><div class="tx"><small><i style="background:var(--blue)"></i>Career tracks</small><h3>Software, PM, marketing &amp; security</h3><p>Structured tracks in software development, project management, digital marketing and cybersecurity, built around projects.</p><a href="#contact">Ask about tracks →</a></div></article>
-<article class="pc"><img src="img/mentor.jpg" alt="A mentor guiding a learner on a tablet" loading="lazy" style="object-position:50% 35%"><div class="tx"><small><i style="background:var(--bg)"></i>One to one</small><h3>Mentorship</h3><p>Personal guidance in entrepreneurship, digital marketing and software development, at your pace.</p><a href="#contact">Apply →</a></div></article>
+<article class="pc"><img src="img/student.jpg" alt="A student smiling at her laptop during a SITS class" loading="lazy" width="900" height="599" style="object-position:40% 30%"><div class="tx"><small><i style="background:var(--orange)"></i>For children · holiday cohorts</small><h3>Kids Coding Bootcamp</h3><p>Children learn by making — games, animations and stories — starting with blocks and moving on to real code.</p><a href="#contact">Enrol your child →</a></div></article>
+<article class="pc"><img src="img/hero-classroom.jpg" alt="A full SITS classroom of learners on laptops" loading="lazy" width="1100" height="732" style="object-position:50% 60%"><div class="tx"><small><i style="background:var(--red)"></i>Three days · hybrid</small><h3>AI Masterclass</h3><p>An intensive on putting AI to work: practical tools, real workflows, and what to automate first — in Abuja or online.</p><a href="#contact">Register interest →</a></div></article>
+<article class="pc"><img src="img/students.jpg" alt="Two students working on laptops" loading="lazy" width="1000" height="665" style="object-position:30% 40%"><div class="tx"><small><i style="background:var(--blue)"></i>Career tracks</small><h3>Software, PM, marketing &amp; security</h3><p>Structured tracks in software development, project management, digital marketing and cybersecurity, built around projects.</p><a href="#contact">Ask about tracks →</a></div></article>
+<article class="pc"><img src="img/mentor.jpg" alt="A mentor guiding a learner on a tablet" loading="lazy" width="1100" height="732" style="object-position:50% 35%"><div class="tx"><small><i style="background:var(--bg)"></i>One to one</small><h3>Mentorship</h3><p>Personal guidance in entrepreneurship, digital marketing and software development, at your pace.</p><a href="#contact">Apply →</a></div></article>
 </div>
-<div class="wrap"><p style="font-size:13px;margin:0;color:color-mix(in srgb,var(--bg) 60%,var(--ink))">Next cohort dates are announced on this page and by newsletter.</p></div>
+<div class="wrap"><p class="note">Next cohort dates are announced on this page and by newsletter.</p></div>
 </div>
 </section>
 
-<style>
-.team{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:14px;margin-top:56px}
-.ph{border-radius:24px;overflow:hidden;height:clamp(380px,44vw,600px)}
-.ph img{width:100%;height:118%;object-fit:cover;object-position:50% 30%;will-change:transform}
-.ppl{border:1px solid var(--line);border-radius:24px;background:var(--card);padding:clamp(22px,2.6vw,34px);display:flex;flex-direction:column;justify-content:flex-end}
-.ppl li{list-style:none;display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:16px 0;border-top:1px solid var(--line)}
-.ppl ul{margin:0;padding:0}.ppl{justify-content:space-between;gap:32px}.hq p{margin:18px 0 0;font-size:18px;line-height:1.45;letter-spacing:-.01em;max-width:34ch}.mini{display:grid;grid-template-columns:repeat(2,14px);gap:4px}.mini i{width:14px;height:14px;border-radius:3px}.ppl b{font-weight:500;font-size:19px;letter-spacing:-.02em}.ppl span{font-size:14px;color:var(--mut);text-align:right}
-@media(max-width:860px){.team{grid-template-columns:1fr}}
-</style>
 <section class="band" id="team">
 <div class="wrap">
 <h2 class="split">Engineers <em>who teach.</em></h2>
-<p class="lede r" style="margin-top:20px">The people who build client systems are the same people at the front of the classroom.</p>
+<p class="lede r">The people who build client systems are the same people at the front of the classroom.</p>
 <div class="team">
-<div class="ph r"><img id="tp" src="img/team.jpg" alt="The SITS team and students together, giving thumbs up" loading="lazy"></div>
+<div class="ph r"><img id="tp" src="img/team.jpg" alt="The SITS team and students together, giving thumbs up" loading="lazy" width="1000" height="625"></div>
 <div class="ppl r" style="--d:1"><div class="hq"><div class="mini" aria-hidden="true"><i style="background:var(--blue)"></i><i style="background:var(--orange)"></i><i style="background:var(--red)"></i><i style="background:var(--ink)"></i></div><p>Based at the SITS Hub in Lokogoma — the same building where our classes run, so clients can see the work and students can see the clients.</p></div><ul>
 <li><b>Florence Itonyo</b><span>Founder &amp; CEO</span></li>
 <li><b>N. Tyreei</b><span>General Manager</span></li>
@@ -249,61 +346,30 @@ h2{font-size:clamp(38px,5.2vw,68px);line-height:1}
 </div>
 </section>
 
-<style>
-.cf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
-.job{margin-top:32px;border-top:1px solid var(--line)}
-.job a{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:72px;border-bottom:1px solid var(--line);text-decoration:none;font-size:19px;font-weight:500;letter-spacing:-.02em;transition:padding .3s}
-.job a:hover{padding-left:10px}.job a span{color:var(--mut);font-size:14px;font-weight:400}
-details{border-bottom:1px solid var(--line)}
-summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:76px;font-size:19px;font-weight:500;letter-spacing:-.02em}
-summary::-webkit-details-marker{display:none}
-summary i{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;font-style:normal;transition:transform .35s}
-details[open] summary i{transform:rotate(45deg)}
-details p{margin:0 0 24px;color:var(--mut);max-width:520px}
-@media(max-width:860px){.cf{grid-template-columns:1fr}}
-</style>
-<section class="band" id="careers" style="background:var(--bg2)">
+<section class="band alt" id="careers">
 <div class="wrap cf">
-<div><h2 class="split">Teach with us. <em>Build with us.</em></h2><p class="lede r" style="margin-top:20px">We hire instructors and engineers who like explaining things as much as building them.</p>
+<div><h2 class="split">Teach with us. <em>Build with us.</em></h2><p class="lede r">We hire instructors and engineers who like explaining things as much as building them.</p>
 <div class="job r"><a href="#contact">Open roles <span>Engineering · Teaching</span></a><a href="#contact">Instructor application <span>Part-time &amp; full-time</span></a></div></div>
-<div class="r" style="--d:1"><h3 style="font-size:15px;font-weight:500;color:var(--mut);letter-spacing:0;margin-bottom:8px">Questions people ask</h3>
-<details><summary>What does SITS do?<i>+</i></summary><p>Two things: we build and run technology for businesses — software, websites, networks, hosting and security — and we train people, from children to working professionals.</p></details>
-<details><summary>Do you work with small businesses and schools?<i>+</i></summary><p>Yes. Most of our clients are businesses, schools and individuals in and around Abuja, and every project is scoped to fit the budget and the team.</p></details>
-<details><summary>When is the next Kids Coding Bootcamp?<i>+</i></summary><p>Cohorts run during school holidays. Send us a message and we'll share dates, ages and fees for the next one.</p></details>
-<details><summary>How do I start a project?<i>+</i></summary><p>Email info@sits.com.ng or call 0901 362 0214. We'll set up a short call to understand what you need, then send a clear proposal.</p></details>
+<div class="r" style="--d:1"><h3 class="qh">Questions people ask</h3>
+<details><summary>What does SITS do?<i aria-hidden="true">+</i></summary><p>Two things: we build and run technology for businesses — software, websites, networks, hosting and security — and we train people, from children to working professionals.</p></details>
+<details><summary>Do you work with small businesses and schools?<i aria-hidden="true">+</i></summary><p>Yes. Most of our clients are businesses, schools and individuals in and around Abuja, and every project is scoped to fit the budget and the team.</p></details>
+<details><summary>When is the next Kids Coding Bootcamp?<i aria-hidden="true">+</i></summary><p>Cohorts run during school holidays. Send us a message and we'll share dates, ages and fees for the next one.</p></details>
+<details><summary>How do I start a project?<i aria-hidden="true">+</i></summary><p>Email info@sits.com.ng or call 0901 362 0214. We'll set up a short call to understand what you need, then send a clear proposal.</p></details>
 </div>
 </div>
 </section>
+</main>
 
-<style>
-.end{position:relative;overflow:hidden;background:var(--blue);color:#fff}
-.end .wrap{position:relative;z-index:1}
-.end h2{font-size:clamp(56px,10vw,150px);line-height:.92;letter-spacing:-.055em;max-width:12ch}
-.mail{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:48px}
-.mail a{font-size:clamp(26px,3.4vw,44px);font-weight:500;letter-spacing:-.03em;text-decoration:none;border-bottom:2px solid rgba(255,255,255,.5)}
-.cp{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.5);background:transparent;color:#fff;font:500 14px Geist,sans-serif;cursor:pointer}
-.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:28px;margin-top:64px;padding-top:28px;border-top:1px solid rgba(255,255,255,.3);font-size:15.5px}
-.info small{display:block;font-size:13px;opacity:.75;margin-bottom:6px}
-.nl{display:flex;background:#fff;border-radius:999px;padding:4px;max-width:360px}
-.nl input{flex:1;border:0;background:transparent;padding:0 16px;font:16px Geist,sans-serif;color:#0E0F12;min-height:44px}
-.nl button{border:0;border-radius:999px;background:#0E0F12;color:#fff;font:500 14px Geist,sans-serif;padding:0 18px;min-height:44px;cursor:pointer}
-.nlm{font-size:13.5px;margin:8px 0 0;opacity:.85;min-height:20px}
-.tiles{position:absolute;right:-40px;top:-250px;width:420px;height:420px;display:grid;grid-template-columns:repeat(7,1fr);gap:8px;opacity:.9;transform:rotate(8deg)}
-.tiles span{border-radius:6px;background:rgba(255,255,255,.1)}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;padding:28px 0;margin-top:80px;border-top:1px solid rgba(255,255,255,.3);font-size:13.5px;opacity:.85}
-.foot a{text-decoration:none}
-@media(max-width:860px){.tiles{width:260px;height:260px;right:-80px;top:-40px;opacity:.5}}
-</style>
-<footer class="end band" id="contact" style="padding-bottom:0">
+<footer class="end band" id="contact">
 <div class="tiles" id="tiles" aria-hidden="true"></div>
 <div class="wrap">
 <h2 class="split">Have something to build? <em>Let's talk.</em></h2>
 <div class="mail r"><a href="mailto:info@sits.com.ng">info@sits.com.ng</a><button class="cp" id="cp" type="button">Copy email</button></div>
 <div class="info r">
-<div><small>Call</small><a href="tel:+2349013620214" style="text-decoration:none">0901 362 0214</a></div>
+<div><small>Call</small><a href="tel:+2349013620214">0901 362 0214</a></div>
 <div><small>Visit</small>House 3, Plot 144, Jubilation Bethel Estate, Lokogoma, Abuja</div>
 <div><small>Abuja time</small><span id="clk">--:--</span> WAT</div>
-<form id="nl"><small style="display:block;font-size:13px;opacity:.75;margin-bottom:6px"><label for="em">Newsletter — cohort dates and news</label></small><div class="nl"><input id="em" type="email" required placeholder="you@email.com" autocomplete="email"><button type="submit">Subscribe</button></div><p class="nlm" id="nlm" aria-live="polite"></p></form>
+<form id="nl"><small><label for="em">Newsletter — cohort dates and news</label></small><div class="nl"><input id="em" type="email" required placeholder="you@email.com" autocomplete="email"><button type="submit">Subscribe</button></div><p class="nlm" id="nlm" aria-live="polite"></p></form>
 </div>
 <div class="foot"><span>© 2026 Seagold Info.Tech Services Ltd</span><span>Software · Networks · Security · Training</span><a href="#top">Back to top ↑</a></div>
 </div>
@@ -312,13 +378,18 @@ details p{margin:0 0 24px;color:var(--mut);max-width:520px}
 <script>
 {
 const root=document.documentElement, reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const css=n=>getComputedStyle(root).getPropertyValue(n).trim();
 
-/* theme toggle — respects a theme set by the viewer, remembers the choice */
+/* theme toggle — respects a theme set by the viewer, remembers the choice (stored value is applied in <head>) */
 const tg=document.getElementById('tg');
-try{const t=localStorage.getItem('sits-theme');if(t&&!root.dataset.theme)root.dataset.theme=t}catch(e){}
 const isDark=()=>root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
 tg.addEventListener('click',()=>{const n=isDark()?'light':'dark';root.dataset.theme=n;try{localStorage.setItem('sits-theme',n)}catch(e){}});
+
+/* mobile menu */
+const nav=document.getElementById('nav'),mb=document.getElementById('mb');
+const setMenu=o=>{nav.classList.toggle('open',o);mb.setAttribute('aria-expanded',o)};
+mb.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+document.getElementById('menu').addEventListener('click',e=>{if(e.target.closest('a'))setMenu(false)});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&nav.classList.contains('open')){setMenu(false);mb.focus()}});
 
 /* split headings into words for a staggered reveal */
 for(const h of document.querySelectorAll('.split')){
@@ -332,11 +403,8 @@ for(const h of document.querySelectorAll('.split')){
 const io=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}},{rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.r,.c').forEach(el=>io.observe(el));
 
-/* nav hides on scroll down, returns on scroll up */
-const nav=document.getElementById('nav');let ly=scrollY;
-
-/* bento: cursor spotlight */
-for(const c of document.querySelectorAll('.c'))c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-b.left+'px');c.style.setProperty('--y',e.clientY-b.top+'px')});
+/* bento: cursor spotlight (mouse only) */
+for(const c of document.querySelectorAll('.c'))c.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const b=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-b.left+'px');c.style.setProperty('--y',e.clientY-b.top+'px')});
 
 /* bento: bars */
 const bars=document.getElementById('bars');
@@ -354,20 +422,25 @@ const steps=[...document.querySelectorAll('.step')],meter=[...document.querySele
 const sio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){const i=steps.indexOf(e.target);steps.forEach((s,j)=>s.classList.toggle('a',j===i));meter.forEach((m,j)=>m.classList.toggle('a',j<=i))}},{rootMargin:'-45% 0px -45% 0px'});
 steps.forEach(s=>sio.observe(s));steps[0].classList.add('a');meter[0].classList.add('a');
 
-/* training reel: vertical scroll drives a sideways track */
+/* training reel: vertical scroll drives a sideways track — same query as the reel CSS */
+const PIN=matchMedia('(min-width: 861px) and (min-height: 601px)');
 const reel=document.getElementById('training'),track=document.getElementById('track'),tp=document.getElementById('tp');
-const sizeReel=()=>{if(innerWidth<=860){reel.style.height='';return}reel.style.height=(innerHeight+Math.max(0,track.scrollWidth-innerWidth))+'px'};
+const sizeReel=()=>{if(!PIN.matches){reel.style.height='';track.style.transform='';return}reel.style.height=(innerHeight+Math.max(0,track.scrollWidth-innerWidth))+'px'};
 
+let ly=scrollY,ticking=false;
 const onScroll=()=>{
-  const y=scrollY;nav.classList.toggle('hid',y>ly&&y>300);ly=y;
-  if(innerWidth>860){const r=reel.getBoundingClientRect(),span=reel.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/Math.max(1,span)));track.style.transform=`translate3d(${-p*Math.max(0,track.scrollWidth-innerWidth)}px,0,0)`}
-  if(!reduce&&tp){const b=tp.parentElement.getBoundingClientRect();const p=(b.top+b.height/2-innerHeight/2)/innerHeight;tp.style.transform=`translate3d(0,${(-9+p*9).toFixed(2)}%,0)`}
+  ticking=false;
+  const y=scrollY;nav.classList.toggle('hid',y>ly&&y>300&&!nav.classList.contains('open'));ly=y;
+  if(PIN.matches){const r=reel.getBoundingClientRect(),span=reel.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/Math.max(1,span)));track.style.transform=`translate3d(${-p*Math.max(0,track.scrollWidth-innerWidth)}px,0,0)`}
+  if(!reduce&&tp){const b=tp.parentElement.getBoundingClientRect();if(b.bottom>0&&b.top<innerHeight){const p=(b.top+b.height/2-innerHeight/2)/innerHeight;tp.style.transform=`translate3d(0,${(-9+p*9).toFixed(2)}%,0)`}}
 };
-addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',()=>{sizeReel();onScroll()});
-addEventListener('load',()=>{sizeReel();onScroll()});sizeReel();onScroll();
+const queue=()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}};
+const relayout=()=>{sizeReel();onScroll()};
+addEventListener('scroll',queue,{passive:true});addEventListener('resize',relayout);PIN.addEventListener?.('change',relayout);
+addEventListener('load',relayout);relayout();
 
 /* footer tiles */
-const tiles=document.getElementById('tiles');const tc=['rgba(255,255,255,.1)','rgba(255,255,255,.1)','rgba(255,255,255,.18)','#F58A2C','rgba(255,255,255,.1)','#E0362E','rgba(255,255,255,.06)'];
+const tiles=document.getElementById('tiles');
 tiles.innerHTML=Array.from({length:49},(_,i)=>{const v=(Math.sin(i*12.9898)*43758.5453)%1,c=Math.abs(v);return `<span style="background:${c>.93?'#F58A2C':c>.9?'#E0362E':c<.22?'transparent':'rgba(255,255,255,'+(.06+c*.12).toFixed(2)+')'}"></span>`}).join('');
 
 /* contact: copy email, clock, newsletter */
@@ -377,7 +450,7 @@ const clk=document.getElementById('clk');const tick=()=>{try{clk.textContent=new
 document.getElementById('nl').addEventListener('submit',e=>{e.preventDefault();document.getElementById('nlm').textContent='Thanks — sign-ups connect to the mailing list when the site goes live.'});
 
 /* ───────── the SITS globe ───────── */
-const cv=document.getElementById('gc'),box=document.getElementById('globe'),g=cv.getContext('2d');
+const cv=document.getElementById('gc'),box=document.getElementById('globe'),hero=document.querySelector('.hero'),g=cv.getContext('2d');
 const rnd=(n)=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
 const D2R=Math.PI/180,tiles3=[];
 const hex=h=>[parseInt(h.slice(1,3),16),parseInt(h.slice(3,5),16),parseInt(h.slice(5,7),16)];
@@ -398,27 +471,29 @@ for(let la=-78;la<=78;la+=6){
     tiles3.push({c,corners,col,sc:[s*Math.cos(th)*dist,u*dist,s*Math.sin(th)*dist],delay:rnd(id+.9)*.9+(1-(la+78)/156)*.5,spin:(rnd(id+.6)-.5)*6});
   }
 }
-const pr=document.createElement('i');pr.style.cssText='position:absolute;width:0;height:0;background:var(--card)';box.append(pr);const probe=()=>getComputedStyle(pr).backgroundColor;
+/* disc colour = --card; read once per theme instead of every frame */
+const pr=document.createElement('i');pr.style.cssText='position:absolute;width:0;height:0;background:var(--card)';box.append(pr);
+let probeDark=null,probeCol='';const probe=dark=>{if(dark!==probeDark){probeDark=dark;probeCol=getComputedStyle(pr).backgroundColor}return probeCol};
 let W=0,H=0,dpr=1,R=0;
-const fit=()=>{const b=box.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=b.width;H=b.height;cv.width=W*dpr;cv.height=H*dpr;R=Math.min(W,H)*.39};
-new ResizeObserver(fit).observe(box);fit();
+const fit=()=>{const b=box.getBoundingClientRect();dpr=Math.min(2,devicePixelRatio||1);W=b.width;H=b.height;cv.width=W*dpr;cv.height=H*dpr;R=Math.min(W,H)*.39;if(reduce)draw(99)};
 
 let yaw=-.6,pitch=-.32,vy=.0016,vp=0,drag=null,px=-1e4,py=-1e4,hov=0,t0=performance.now(),run=true,scrollK=0;
 box.addEventListener('pointermove',e=>{const b=cv.getBoundingClientRect();px=e.clientX-b.left;py=e.clientY-b.top;
   if(drag){const dx=e.clientX-drag.x,dy=e.clientY-drag.y;drag.x=e.clientX;drag.y=e.clientY;vy=dx*.0045;vp=dy*.0035;yaw+=vy;pitch=Math.max(-1.1,Math.min(1.1,pitch+vp))}});
 box.addEventListener('pointerleave',()=>{px=py=-1e4});
 box.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY};box.setPointerCapture(e.pointerId)});
-addEventListener('pointerup',()=>{drag=null});
+addEventListener('pointerup',()=>{drag=null});addEventListener('pointercancel',()=>{drag=null});
 let looping=false;const start=()=>{if(!looping&&!reduce){looping=true;requestAnimationFrame(frame)}};
 new IntersectionObserver(es=>{run=es[0].isIntersecting;if(run)start()}).observe(box);
+document.addEventListener('visibilitychange',()=>{run=!document.hidden;if(run)start()});
 
 const ease=x=>1-Math.pow(1-x,3);
 function frame(now){
   if(!run){looping=false;return}
   const t=(now-t0)/1000;
   if(!drag){yaw+=vy;vy+=(.0016-vy)*.02;pitch+=(-.32-pitch)*.01;vp*=.9}
-  const hb=document.querySelector('.hero').getBoundingClientRect();scrollK=Math.min(1,Math.max(0,-hb.top/hb.height));
-  draw(reduce?99:t);
+  const hb=hero.getBoundingClientRect();scrollK=Math.min(1,Math.max(0,-hb.top/hb.height));
+  draw(t);
   requestAnimationFrame(frame);
 }
 function draw(t){
@@ -443,7 +518,7 @@ function draw(t){
   list.sort((a,b)=>a.z-b.z);
   let disc=false;const all=list.every(o=>o.e>=1);
   for(const o of list){
-    if(!disc&&o.z>=0&&all){disc=true;g.beginPath();g.arc(cx,cyy,Rr*cam/Math.sqrt(cam*cam-1)*.985,0,Math.PI*2);g.fillStyle=probe();g.globalAlpha=.94;g.fill();g.globalAlpha=1}
+    if(!disc&&o.z>=0&&all){disc=true;g.beginPath();g.arc(cx,cyy,Rr*cam/Math.sqrt(cam*cam-1)*.985,0,Math.PI*2);g.fillStyle=probe(dark);g.globalAlpha=.94;g.fill();g.globalAlpha=1}
     const {z,pts,q,e,lift}=o;
     g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<4;i++)g.lineTo(pts[i][0],pts[i][1]);g.closePath();
     if(z<0&&e>=1){g.fillStyle=`rgba(${back},${dark?.08:.07})`;g.fill();continue}
@@ -451,7 +526,8 @@ function draw(t){
     const [r,gg,b]=q.col;g.fillStyle=`rgba(${Math.min(255,r*shade)|0},${Math.min(255,gg*shade)|0},${Math.min(255,b*shade)|0},${Math.min(1,.35+e*.65)})`;g.fill();
   }
 }
-if(reduce){draw(99)}else start();
+new ResizeObserver(fit).observe(box);fit();
+if(reduce){draw(99);tg.addEventListener('click',()=>requestAnimationFrame(()=>draw(99)))}else start();
 }
 </script>
 </body>
