@@ -529,7 +529,7 @@ const fio=new IntersectionObserver(es=>{for(const e of es)e.isIntersecting?seen.
 /* nav: mark the section being read */
 const navLinks=[...document.querySelectorAll('#menu a')],navMap=new Map(navLinks.map(a=>[a.getAttribute('href').slice(1),a]));
 const nio=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){navLinks.forEach(a=>a.classList.remove('cur'));navMap.get(e.target.id)?.classList.add('cur')}},{rootMargin:'-40% 0px -55% 0px'});
-navMap.forEach((_,id)=>{const el=document.getElementById(id);el&&nio.observe(el)});
+document.querySelectorAll('main>section,footer').forEach(el=>nio.observe(el)); /* sections without a link (hero, intro, footer) clear the mark */
 
 /* split headings into words for a staggered reveal */
 for(const h of document.querySelectorAll('.split')){
@@ -582,7 +582,8 @@ const queue=()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}};
 const relayout=()=>{sizeReel();onScroll()};
 addEventListener('scroll',queue,{passive:true});addEventListener('resize',relayout);PIN.addEventListener?.('change',relayout);
 /* a link to #section can land early, before the reel is sized: jump again once layout settles */
-addEventListener('load',()=>{relayout();const t=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({behavior:'instant',block:'start'})});relayout();
+let userMoved=false;const moved=()=>{userMoved=true};['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,moved,{once:true,passive:true}));
+addEventListener('load',()=>{relayout();const t=!userMoved&&location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView({behavior:'instant',block:'start'})});relayout();
 
 /* footer tiles */
 const tiles=document.getElementById('tiles');
@@ -599,7 +600,7 @@ bf.addEventListener('submit',e=>{e.preventDefault();const d=new FormData(bf),v=k
   const body=[`Space: ${v('space')}`,`Start date: ${v('date')}`,`Length: ${v('length')}`,`People: ${v('people')}`,v('company')&&`Company: ${v('company')}`,`Name: ${v('name')}`,`Phone: ${v('phone')}`,`Email: ${v('email')}`,v('notes')&&`\nNotes:\n${v('notes')}`].filter(Boolean).join('\n');
   location.href=`mailto:info@sits.com.ng?subject=${encodeURIComponent(`Workspace booking: ${v('space')}, ${v('date')}`)}&body=${encodeURIComponent(body)}`;
   bfm.classList.add('sent');bfm.textContent='Your email app should open with the request filled in — press send there to finish. Nothing opened? Email info@sits.com.ng or call 0901 362 0214.'});
-document.getElementById('nl').addEventListener('submit',e=>{e.preventDefault();document.getElementById('nlm').textContent='Thanks — sign-ups connect to the mailing list when the site goes live.'});
+document.getElementById('nl').addEventListener('submit',e=>{e.preventDefault();document.getElementById('nlm').textContent='Thanks! Online sign-up isn\u2019t connected yet — email info@sits.com.ng with \u201cNewsletter\u201d and we\u2019ll add you.'});
 
 /* ───────── the SITS globe ───────── */
 const cv=document.getElementById('gc'),box=document.getElementById('globe'),hero=document.querySelector('.hero'),g=cv.getContext('2d');
