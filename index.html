@@ -78,7 +78,7 @@ h2+.lede{margin-top:20px}
 
 /* ───────── nav ───────── */
 .nav{position:sticky;top:0;z-index:50;transition:transform .45s var(--ease)}
-.nav.hid{transform:translateY(-100%)}
+.nav.hid{transform:translateY(-100%)}.nav.hid:focus-within{transform:none}
 .nav .in{display:flex;align-items:center;gap:12px;height:var(--nav-h)}
 .nav::before{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);border-bottom:1px solid var(--line);z-index:-1}
 .nav .lg{flex:none}
@@ -569,6 +569,7 @@ const sizeReel=()=>{if(!PIN.matches){reel.style.height='';track.style.transform=
 
 let ly=scrollY,ticking=false;
 const setHid=v=>{if(nav.classList.contains('hid')!==v)nav.classList.toggle('hid',v)};
+nav.addEventListener('focusin',()=>setHid(false)); /* keyboard users tabbing into a hidden header bring it back */
 const onScroll=()=>{
   ticking=false;
   const y=scrollY,dy=y-ly;
